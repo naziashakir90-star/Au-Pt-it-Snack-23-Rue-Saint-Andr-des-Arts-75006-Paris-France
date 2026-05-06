@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Au Pt'it Snack – Quick Bites, Great Taste</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8621A;
+    --orange-light: #F07840;
+    --orange-soft: #FFF0E8;
+    --red: #C0392B;
+    --cream: #FFF8F2;
+    --warm: #FDF3E7;
+    --dark: #1E1208;
+    --dark-mid: #2E1C0E;
+    --brown: #5C3A1E;
+    --text: #3D2410;
+    --muted: #8B6A52;
+    --border: rgba(232,98,26,0.15);
+    --white: #FFFFFF;
+    --yellow: #F5B800;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 6%;
+    background: rgba(255,248,242,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    transition: padding .3s;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon {
+    width: 36px; height: 36px; background: var(--orange); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .logo-text { font-size: 1.2rem; font-weight: 800; color: var(--dark); letter-spacing: -0.5px; }
+  .logo-text span { color: var(--orange); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--brown); text-decoration: none; font-size: .85rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-order {
+    background: var(--orange); color: var(--white);
+    border: none; padding: 9px 22px; border-radius: 999px;
+    font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .85rem;
+    cursor: pointer; transition: background .2s, transform .15s;
+  }
+  .nav-order:hover { background: var(--orange-light); transform: scale(1.04); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    background: var(--dark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1550547660-d9450f859349?w=1800&q=80') center/cover no-repeat;
+    opacity: .28;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, rgba(30,18,8,0.92) 0%, rgba(30,18,8,0.6) 60%, transparent 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 6%; max-width: 680px;
+    animation: fadeUp .8s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(36px); } to { opacity:1; transform:none; } }
+  .hero-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(232,98,26,0.2); border: 1px solid rgba(232,98,26,0.5);
+    color: #FFB085; padding: 5px 14px; border-radius: 999px;
+    font-size: .75rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white); margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+  .hero h1 .hl { color: var(--orange); }
+  .hero-tag { font-size: clamp(1rem, 2.5vw, 1.4rem); font-weight: 500; color: rgba(255,240,232,0.75); margin-bottom: 20px; }
+  .hero p { font-size: .95rem; color: rgba(255,240,232,0.6); line-height: 1.75; max-width: 460px; margin-bottom: 36px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-orange {
+    background: var(--orange); color: var(--white);
+    border: none; padding: 13px 30px; border-radius: 999px;
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: .9rem;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    box-shadow: 0 6px 20px rgba(232,98,26,0.45);
+    transition: all .25s;
+  }
+  .btn-orange:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,98,26,0.55); }
+  .btn-clear {
+    background: rgba(255,255,255,0.1); color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    padding: 13px 30px; border-radius: 999px;
+    font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .9rem;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: all .25s;
+  }
+  .btn-clear:hover { border-color: var(--orange); color: #FFB085; }
+  .hero-cards {
+    position: absolute; bottom: 44px; right: 6%;
+    display: flex; gap: 14px; z-index: 2;
+    animation: fadeUp .8s .15s cubic-bezier(.22,1,.36,1) both;
+  }
+  .hcard {
+    background: rgba(255,248,242,0.1); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px; padding: 14px 20px; text-align: center;
+  }
+  .hcard-val { font-size: 1.5rem; font-weight: 800; color: var(--orange); display: block; }
+  .hcard-lbl { font-size: .7rem; color: rgba(255,240,232,0.6); text-transform: uppercase; letter-spacing: .5px; }
+
+  /* ─── ABOUT ─── */
+  .about {
+    background: var(--warm);
+    padding: 90px 6%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center;
+  }
+  .about-imgs { position: relative; }
+  .about-img-main { width: 100%; height: 400px; object-fit: cover; border-radius: 16px; }
+  .about-img-float {
+    position: absolute; bottom: -24px; left: -24px;
+    width: 170px; height: 170px; object-fit: cover;
+    border-radius: 12px; border: 4px solid var(--cream);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  }
+  .eyebrow { font-size: .7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); display: block; margin-bottom: 12px; }
+  .about-text h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; line-height: 1.2; color: var(--dark); margin-bottom: 18px; }
+  .about-text p { font-size: .92rem; color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .tag {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--white); border: 1px solid var(--border);
+    padding: 7px 16px; border-radius: 999px;
+    font-size: .78rem; font-weight: 600; color: var(--brown);
+  }
+
+  /* ─── MENU ─── */
+  .menu-section { background: var(--cream); padding: 90px 6%; }
+  .section-head { text-align: center; margin-bottom: 52px; }
+  .section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; color: var(--dark); }
+  .section-head h2 span { color: var(--orange); }
+  .section-head p { font-size: .92rem; color: var(--muted); margin-top: 10px; max-width: 440px; margin-inline: auto; }
+
+  .menu-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 38px; flex-wrap: wrap; }
+  .tab {
+    background: var(--white); color: var(--brown);
+    border: 1.5px solid var(--border);
+    padding: 8px 20px; border-radius: 999px;
+    font-family: 'Poppins', sans-serif; font-size: .82rem; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+  }
+  .tab.active, .tab:hover { background: var(--orange); color: var(--white); border-color: var(--orange); }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+  .mcard {
+    background: var(--white); border-radius: 16px;
+    overflow: hidden; transition: transform .3s, box-shadow .3s;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  .mcard:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(232,98,26,0.15); }
+  .mcard-img-wrap { position: relative; overflow: hidden; }
+  .mcard-img { width: 100%; height: 190px; object-fit: cover; transition: transform .4s; display: block; }
+  .mcard:hover .mcard-img { transform: scale(1.06); }
+  .mcard-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--orange); color: var(--white);
+    font-size: .68rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .mcard-body { padding: 18px 18px 20px; }
+  .mcard-body h3 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .mcard-body p { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+  .mcard-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.06);
+  }
+  .mprice { font-size: 1.1rem; font-weight: 800; color: var(--orange); }
+  .madd {
+    background: var(--orange-soft); color: var(--orange);
+    border: 1.5px solid rgba(232,98,26,0.3);
+    width: 32px; height: 32px; border-radius: 50%;
+    font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, color .2s;
+  }
+  .madd:hover { background: var(--orange); color: var(--white); }
+
+  /* ─── QUICK SERVICE ─── */
+  .service {
+    background: var(--orange);
+    padding: 80px 6%;
+  }
+  .service .section-head h2 { color: var(--white); }
+  .service .section-head p { color: rgba(255,255,255,0.75); }
+  .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .scard {
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 32px 24px; text-align: center;
+    transition: background .25s, transform .25s;
+  }
+  .scard:hover { background: rgba(255,255,255,0.2); transform: translateY(-4px); }
+  .scard-icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .scard h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .scard p { font-size: .82rem; color: rgba(255,255,255,0.75); line-height: 1.65; }
+
+  /* ─── REVIEWS ─── */
+  .reviews { background: var(--warm); padding: 90px 6%; }
+  .rating-row {
+    display: flex; align-items: center; justify-content: center; gap: 50px;
+    margin-bottom: 52px; flex-wrap: wrap;
+  }
+  .big-rating { text-align: center; }
+  .big-num { font-size: 5rem; font-weight: 900; color: var(--orange); line-height: 1; }
+  .big-stars { font-size: 1.3rem; color: var(--yellow); letter-spacing: 2px; margin: 6px 0; }
+  .big-sub { font-size: .8rem; color: var(--muted); }
+  .bars { flex: 1; max-width: 280px; }
+  .brow { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .blbl { font-size: .75rem; color: var(--muted); width: 20px; text-align: right; }
+  .btrack { flex: 1; height: 6px; background: rgba(0,0,0,0.07); border-radius: 3px; overflow: hidden; }
+  .bfill { height: 100%; background: var(--orange); border-radius: 3px; transition: width 1.2s cubic-bezier(.22,1,.36,1); }
+  .bcnt { font-size: .72rem; color: var(--muted); width: 24px; }
+
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .rcard {
+    background: var(--white); border-radius: 14px;
+    padding: 24px; border: 1px solid rgba(0,0,0,0.05);
+    transition: box-shadow .25s;
+  }
+  .rcard:hover { box-shadow: 0 8px 28px rgba(232,98,26,0.12); }
+  .rcard-stars { color: var(--yellow); font-size: .95rem; margin-bottom: 12px; }
+  .rcard-text { font-size: .87rem; color: var(--muted); line-height: 1.7; font-style: italic; margin-bottom: 18px; }
+  .rauthor { display: flex; align-items: center; gap: 11px; }
+  .ravatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--orange-soft); color: var(--orange); border: 2px solid rgba(232,98,26,0.2);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .9rem;
+  }
+  .rname { font-size: .85rem; font-weight: 600; color: var(--dark); }
+  .rdate { font-size: .72rem; color: var(--muted); }
+
+  /* ─── GALLERY ─── */
+  .gallery { background: var(--cream); padding: 90px 6%; }
+  .gal-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 10px;
+  }
+  .gi { overflow: hidden; border-radius: 12px; }
+  .gi img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; display: block; }
+  .gi:hover img { transform: scale(1.07); }
+  .gi:nth-child(1) { grid-column: span 4; }
+  .gi:nth-child(2) { grid-column: span 5; }
+  .gi:nth-child(3) { grid-column: span 3; }
+  .gi:nth-child(4) { grid-column: span 3; }
+  .gi:nth-child(5) { grid-column: span 4; }
+  .gi:nth-child(6) { grid-column: span 5; }
+
+  /* ─── LOCATION ─── */
+  .location { background: var(--warm); padding: 90px 6%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .loc-info h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; color: var(--dark); margin-bottom: 30px; }
+  .clist { display: flex; flex-direction: column; gap: 18px; }
+  .ci { display: flex; gap: 14px; align-items: flex-start; }
+  .ci-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--orange-soft); border: 1px solid rgba(232,98,26,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+  }
+  .ci h4 { font-size: .72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 3px; }
+  .ci p, .ci a { font-size: .88rem; color: var(--muted); text-decoration: none; line-height: 1.5; }
+  .ci a:hover { color: var(--orange); }
+  .hours-box { margin-top: 28px; padding: 22px; background: var(--white); border-radius: 12px; border: 1px solid var(--border); }
+  .hours-box h4 { font-size: .72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
+  .hrow { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: .84rem; color: var(--muted); }
+  .hrow:last-child { border: none; }
+  .hrow span:last-child { font-weight: 600; color: var(--dark); }
+  .map-frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); height: 400px; }
+  .map-frame iframe { width: 100%; height: 100%; border: none; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: var(--dark);
+    padding: 80px 6%;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(232,98,26,0.2) 0%, transparent 70%);
+  }
+  .cta-section h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; color: var(--white);
+    margin-bottom: 12px; position: relative; letter-spacing: -1px;
+  }
+  .cta-section h2 span { color: var(--orange); }
+  .cta-section p { font-size: 1rem; color: rgba(255,248,242,0.6); margin-bottom: 34px; position: relative; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-orange-lg {
+    background: var(--orange); color: var(--white);
+    border: none; padding: 15px 34px; border-radius: 999px;
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: .95rem;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    box-shadow: 0 8px 24px rgba(232,98,26,0.5); transition: all .25s;
+  }
+  .btn-orange-lg:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(232,98,26,0.6); }
+  .btn-outline-white {
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    padding: 15px 34px; border-radius: 999px;
+    font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .95rem;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: all .25s;
+  }
+  .btn-outline-white:hover { border-color: var(--orange); color: #FFB085; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #110B04;
+    padding: 56px 6% 30px;
+    border-top: 1px solid rgba(232,98,26,0.12);
+  }
+  .fgrid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 44px; }
+  .fbrand .flogo { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; text-decoration: none; }
+  .flogo-icon { width: 32px; height: 32px; background: var(--orange); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .flogo-txt { font-size: 1.1rem; font-weight: 800; color: var(--white); }
+  .flogo-txt span { color: var(--orange); }
+  .fbrand p { font-size: .82rem; color: rgba(255,248,242,0.4); line-height: 1.7; max-width: 230px; }
+  .fsocials { display: flex; gap: 10px; margin-top: 18px; }
+  .fsoc {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center; font-size: .9rem;
+    cursor: pointer; transition: background .2s; text-decoration: none;
+  }
+  .fsoc:hover { background: var(--orange); border-color: var(--orange); }
+  .fcol h4 { font-size: .7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+  .fcol ul { list-style: none; }
+  .fcol li { margin-bottom: 9px; }
+  .fcol a { font-size: .82rem; color: rgba(255,248,242,0.45); text-decoration: none; transition: color .2s; }
+  .fcol a:hover { color: var(--orange); }
+  .fbot {
+    padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    font-size: .75rem; color: rgba(255,248,242,0.3);
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+  .reveal.visible { opacity: 1; transform: none; }
+  .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
+
+  @media (max-width: 900px) {
+    .about, .location { grid-template-columns: 1fr; }
+    .fgrid { grid-template-columns: 1fr 1fr; }
+    .hero-cards { position: relative; bottom: auto; right: auto; padding: 0 6%; flex-wrap: wrap; justify-content: flex-start; margin-top: 36px; }
+    .hero { min-height: auto; padding: 100px 0 50px; flex-direction: column; }
+    .gal-grid { grid-template-rows: 160px 160px; }
+  }
+  @media (max-width: 600px) {
+    nav .nav-links { display: none; }
+    .gal-grid { grid-template-columns: repeat(6,1fr); grid-template-rows: 130px 130px; }
+    .gi:nth-child(1) { grid-column: span 6; }
+    .gi:nth-child(2) { grid-column: span 3; }
+    .gi:nth-child(3) { grid-column: span 3; }
+    .gi:nth-child(4) { grid-column: span 2; }
+    .gi:nth-child(5) { grid-column: span 2; }
+    .gi:nth-child(6) { grid-column: span 2; }
+    .fgrid { grid-template-columns: 1fr; }
+    .rating-row { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">🥖</div>
+    <span class="logo-text">Au Pt'it <span>Snack</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+  <button class="nav-order" onclick="document.getElementById('location').scrollIntoView({behavior:'smooth'})">Order Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-chip">📍 Rue Saint-André des Arts · Paris</div>
+    <h1>Au Pt'it<br><span class="hl">Snack</span></h1>
+    <p class="hero-tag">Quick Bites, Great Taste</p>
+    <p>Your favourite casual takeaway spot in the heart of Paris. Fast, affordable, and always delicious — just the way you like it.</p>
+    <div class="hero-btns">
+      <a href="#location" class="btn-orange">🍔 Order Now</a>
+      <a href="#menu" class="btn-clear">View Menu</a>
+    </div>
+  </div>
+  <div class="hero-cards">
+    <div class="hcard">
+      <span class="hcard-val">3.8★</span>
+      <span class="hcard-lbl">Google Rating</span>
+    </div>
+    <div class="hcard">
+      <span class="hcard-val">72</span>
+      <span class="hcard-lbl">Reviews</span>
+    </div>
+    <div class="hcard">
+      <span class="hcard-val">€3+</span>
+      <span class="hcard-lbl">Starting Price</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-imgs reveal">
+    <img src="https://images.unsplash.com/photo-1554080353-a576cf803bda?w=800&q=80" alt="Snack Shop" class="about-img-main">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&q=80" alt="Burger" class="about-img-float">
+  </div>
+  <div class="about-text reveal d1">
+    <span class="eyebrow">Who We Are</span>
+    <h2>Your Neighbourhood Snack Stop in Paris</h2>
+    <p>Au Pt'it Snack is a casual, friendly takeaway tucked in the lively Rue Saint-André des Arts in the 6th arrondissement. We've been serving up quick, affordable, and satisfying meals to students, tourists, and locals since day one.</p>
+    <p>Whether you're grabbing a quick sandwich between classes, fuelling up before exploring the city, or just craving a hot bite on the go — we've got you covered, fast and at prices that won't hurt your wallet.</p>
+    <div class="about-tags">
+      <span class="tag">⚡ Super Fast Service</span>
+      <span class="tag">💶 Affordable Prices</span>
+      <span class="tag">📦 Easy Takeaway</span>
+      <span class="tag">📍 Central Paris</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-head reveal">
+    <span class="eyebrow">Our Menu</span>
+    <h2>Simple Food, <span>Big Flavour</span></h2>
+    <p>Made fresh, priced right — there's something for every appetite.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab active">All</button>
+    <button class="tab">Sandwiches</button>
+    <button class="tab">Burgers</button>
+    <button class="tab">Fries & Sides</button>
+    <button class="tab">Snacks</button>
+  </div>
+  <div class="menu-grid">
+    <div class="mcard reveal">
+      <div class="mcard-img-wrap">
+        <img src="https://images.unsplash.com/photo-1553909489-cd47e0907980?w=600&q=80" alt="Club Sandwich" class="mcard-img">
+        <span class="mcard-badge">Popular</span>
+      </div>
+      <div class="mcard-body">
+        <h3>Club Sandwich</h3>
+        <p>Chicken, lettuce, tomato, egg, mayo on toasted bread. Classic and filling.</p>
+        <div class="mcard-foot"><span class="mprice">€5.50</span><button class="madd">+</button></div>
+      </div>
+    </div>
+    <div class="mcard reveal d1">
+      <div class="mcard-img-wrap">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Burger" class="mcard-img">
+        <span class="mcard-badge" style="background:#C0392B">Bestseller</span>
+      </div>
+      <div class="mcard-body">
+        <h3>Classic Burger</h3>
+        <p>Beef patty, cheddar, pickles, onion, mustard & ketchup. Served with a smile.</p>
+        <div class="mcard-foot"><span class="mprice">€6.00</span><button class="madd">+</button></div>
+      </div>
+    </div>
+    <div class="mcard reveal d2">
+      <div class="mcard-img-wrap">
+        <img src="https://images.unsplash.com/photo-1529990099-2d1b40dbda6b?w=600&q=80" alt="Fries" class="mcard-img">
+        <span class="mcard-badge" style="background:var(--yellow);color:var(--dark)">Fave</span>
+      </div>
+      <div class="mcard-body">
+        <h3>Crispy Fries</h3>
+        <p>Golden, crispy, perfectly salted fries. Small or large portion, your choice.</p>
+        <div class="mcard-foot"><span class="mprice">€2.50</span><button class="madd">+</button></div>
+      </div>
+    </div>
+    <div class="mcard reveal d3">
+      <div class="mcard-img-wrap">
+        <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=600&q=80" alt="Wrap" class="mcard-img">
+        <span class="mcard-badge" style="background:#27AE60">Healthy</span>
+      </div>
+      <div class="mcard-body">
+        <h3>Chicken Wrap</h3>
+        <p>Grilled chicken, salad, tomato, cucumber & yoghurt sauce in a soft tortilla.</p>
+        <div class="mcard-foot"><span class="mprice">€5.00</span><button class="madd">+</button></div>
+      </div>
+    </div>
+    <div class="mcard reveal">
+      <div class="mcard-img-wrap">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80" alt="Hot Dog" class="mcard-img">
+      </div>
+      <div class="mcard-body">
+        <h3>Hot Dog Parisien</h3>
+        <p>Sausage in a baguette with Dijon mustard and caramelised onions.</p>
+        <div class="mcard-foot"><span class="mprice">€3.50</span><button class="madd">+</button></div>
+      </div>
+    </div>
+    <div class="mcard reveal d1">
+      <div class="mcard-img-wrap">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Combo" class="mcard-img">
+        <span class="mcard-badge">Value</span>
+      </div>
+      <div class="mcard-body">
+        <h3>Snack Combo</h3>
+        <p>Your choice of sandwich or burger + fries + a soft drink. Best value deal.</p>
+        <div class="mcard-foot"><span class="mprice">€8.50</span><button class="madd">+</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK SERVICE -->
+<section class="service">
+  <div class="section-head reveal">
+    <span class="eyebrow" style="color:rgba(255,255,255,0.7)">Why Choose Us</span>
+    <h2>Fast, Friendly & Affordable</h2>
+    <p>Everything you need from a great snack spot — nothing you don't.</p>
+  </div>
+  <div class="service-grid">
+    <div class="scard reveal">
+      <div class="scard-icon">⚡</div>
+      <h3>Ready in Minutes</h3>
+      <p>We know you're in a hurry. Most orders are ready in under 5 minutes — no waiting around.</p>
+    </div>
+    <div class="scard reveal d1">
+      <div class="scard-icon">💶</div>
+      <h3>Prices That Make Sense</h3>
+      <p>Great food shouldn't break the bank. Our prices are student and tourist-friendly, always.</p>
+    </div>
+    <div class="scard reveal d2">
+      <div class="scard-icon">📦</div>
+      <h3>Easy Takeaway</h3>
+      <p>Grab and go — all our meals are packed neatly so you can eat on the move across Paris.</p>
+    </div>
+    <div class="scard reveal d3">
+      <div class="scard-icon">😊</div>
+      <h3>Friendly Service</h3>
+      <p>We're a small, family-run spot. You'll always be greeted with a warm welcome and a quick smile.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-head reveal">
+    <span class="eyebrow">Google Reviews</span>
+    <h2>What Our <span style="color:var(--orange)">Customers Say</span></h2>
+  </div>
+  <div class="rating-row reveal">
+    <div class="big-rating">
+      <div class="big-num">3.8</div>
+      <div class="big-stars">★★★★☆</div>
+      <div class="big-sub">72 reviews on Google Maps</div>
+    </div>
+    <div class="bars">
+      <div class="brow"><span class="blbl">5★</span><div class="btrack"><div class="bfill" style="width:48.6%"></div></div><span class="bcnt">35</span></div>
+      <div class="brow"><span class="blbl">4★</span><div class="btrack"><div class="bfill" style="width:18.1%"></div></div><span class="bcnt">13</span></div>
+      <div class="brow"><span class="blbl">3★</span><div class="btrack"><div class="bfill" style="width:15.3%"></div></div><span class="bcnt">11</span></div>
+      <div class="brow"><span class="blbl">2★</span><div class="btrack"><div class="bfill" style="width:2.8%"></div></div><span class="bcnt">2</span></div>
+      <div class="brow"><span class="blbl">1★</span><div class="btrack"><div class="bfill" style="width:15.3%"></div></div><span class="bcnt">11</span></div>
+    </div>
+  </div>
+  <div class="rev-grid">
+    <div class="rcard reveal">
+      <div class="rcard-stars">★★★★★</div>
+      <p class="rcard-text">"Super quick and really cheap! I was starving between visits and this place saved the day. The club sandwich was huge and tasty. Will definitely go back next time I'm in Paris."</p>
+      <div class="rauthor">
+        <div class="ravatar">L</div>
+        <div><div class="rname">Léa D.</div><div class="rdate">February 2025 · Google</div></div>
+      </div>
+    </div>
+    <div class="rcard reveal d1">
+      <div class="rcard-stars">★★★★★</div>
+      <p class="rcard-text">"Found this little spot near Saint-Michel — perfect for a quick and cheap lunch. The fries were crispy and hot, and the guy behind the counter was really friendly. Classic Paris snack bar!"</p>
+      <div class="rauthor">
+        <div class="ravatar">T</div>
+        <div><div class="rname">Tom K.</div><div class="rdate">December 2024 · Google</div></div>
+      </div>
+    </div>
+    <div class="rcard reveal d2">
+      <div class="rcard-stars">★★★★☆</div>
+      <p class="rcard-text">"Good value for money, honestly. The combo deal is a steal for Paris prices. Location is perfect if you're near the Latin Quarter. Nothing fancy, but solid food that hits the spot."</p>
+      <div class="rauthor">
+        <div class="ravatar">A</div>
+        <div><div class="rname">Amira B.</div><div class="rdate">March 2025 · Google</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-head reveal">
+    <span class="eyebrow">Gallery</span>
+    <h2>Made Fresh, <span style="color:var(--orange)">Looks Good Too</span></h2>
+  </div>
+  <div class="gal-grid reveal">
+    <div class="gi"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Burger"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1553909489-cd47e0907980?w=600&q=80" alt="Sandwich"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1529990099-2d1b40dbda6b?w=400&q=80" alt="Fries"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=400&q=80" alt="Wrap"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80" alt="Hotdog"></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Meal Deal"></div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="loc-info reveal">
+    <span class="eyebrow">Find Us</span>
+    <h2>Come Visit Us in Paris</h2>
+    <div class="clist">
+      <div class="ci">
+        <div class="ci-icon">📍</div>
+        <div><h4>Address</h4><p>23 Rue Saint-André des Arts, 75006 Paris, France</p></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">📞</div>
+        <div><h4>Phone</h4><a href="tel:+33100000000">+33 1 00 00 00 00</a></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">✉️</div>
+        <div><h4>Email</h4><a href="mailto:hello@auptisnack.fr">hello@auptitsnack.fr</a></div>
+      </div>
+    </div>
+    <div class="hours-box">
+      <h4>Opening Hours</h4>
+      <div class="hrow"><span>Monday – Friday</span><span>10:00 – 22:00</span></div>
+      <div class="hrow"><span>Saturday</span><span>10:00 – 23:00</span></div>
+      <div class="hrow"><span>Sunday</span><span>11:00 – 21:00</span></div>
+    </div>
+  </div>
+  <div class="map-frame reveal d1">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9!2d2.3426125!3d48.8532507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e671d881e5e5ab%3A0x0!2s23%20Rue%20Saint-Andr%C3%A9%20des%20Arts%2C%2075006%20Paris%2C%20France!5e0!3m2!1sen!2sfr!4v1700000000000!5m2!1sen!2sfr"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Grab a <span>Quick Bite</span> Today</h2>
+  <p>Fast, tasty, affordable — we're just around the corner in the 6th.</p>
+  <div class="cta-btns">
+    <a href="tel:+33100000000" class="btn-orange-lg">🍟 Order Now</a>
+    <a href="#location" class="btn-outline-white">Visit Us Today</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fgrid">
+    <div class="fbrand">
+      <a class="flogo" href="#">
+        <div class="flogo-icon">🥖</div>
+        <span class="flogo-txt">Au Pt'it <span>Snack</span></span>
+      </a>
+      <p>A casual takeaway spot on Rue Saint-André des Arts. Quick, affordable, and always tasty since we opened our doors in Paris.</p>
+      <div class="fsocials">
+        <a class="fsoc" href="#">📸</a>
+        <a class="fsoc" href="#">📘</a>
+        <a class="fsoc" href="#">🌍</a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#">Club Sandwich</a></li>
+        <li><a href="#">Classic Burger</a></li>
+        <li><a href="#">Crispy Fries</a></li>
+        <li><a href="#">Chicken Wrap</a></li>
+        <li><a href="#">Snack Combo</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Reviews</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">23 Rue Saint-André des Arts</a></li>
+        <li><a href="#">75006 Paris, France</a></li>
+        <li><a href="tel:+33100000000">+33 1 00 00 00 00</a></li>
+        <li><a href="mailto:hello@auptitsnack.fr">hello@auptitsnack.fr</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2025 Au Pt'it Snack. All rights reserved.</span>
+    <span>23 Rue Saint-André des Arts, 75006 Paris</span>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+
+  const fills = document.querySelectorAll('.bfill');
+  const bObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const t = e.target, w = t.style.width;
+        t.style.width = '0';
+        setTimeout(() => { t.style.width = w; }, 80);
+        bObs.unobserve(t);
+      }
+    });
+  }, { threshold: 0.5 });
+  fills.forEach(b => bObs.observe(b));
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.padding = window.scrollY > 40 ? '11px 6%' : '16px 6%';
+  });
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
